@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: studylab
+      POSTGRES_PASSWORD: studylab
+      POSTGRES_DB: studylab
+    ports:
+      - "5433:5432"
+    volumes:
+      - studylab-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studylab"]
+      interval: 2s
+      retries: 20
+
+volumes:
+  studylab-db:
